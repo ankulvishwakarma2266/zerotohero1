@@ -1,335 +1,448 @@
-<div id="nifty-page">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Hero Trade</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
-
-#nifty-page,
-#nifty-page *{
-  box-sizing:border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-#nifty-page{
-  width:100%;
-  min-height:100vh;
-  padding:30px 18px 45px;
-  background:#f3f6ff;
-  color:#171725;
-  font-family:'Poppins',Arial,sans-serif;
-  text-align:center;
-  overflow:hidden;
+body{
+    font-family:Arial, sans-serif;
+    background:#071127;
+    color:#e4ebf8;
 }
 
-/* ROUND PROFILE IMAGE */
-#nifty-page .profile{
-  width:190px;
-  height:190px;
-  margin:0 auto 22px;
-  border-radius:50%;
-  overflow:hidden;
-  border:7px solid white;
-  box-shadow:0 8px 25px #0002;
-  background:#e8e9ee;
+.main{
+    width:100%;
+    max-width:720px;
+    margin:auto;
+    padding:45px 32px 65px;
+    text-align:center;
+    background:linear-gradient(180deg,#172e5b,#071127 75%);
 }
 
-#nifty-page .profile img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
+.logo{
+    width:220px;
+    height:220px;
+    margin:0 auto 35px;
+    border-radius:50%;
+    background:#000;
+    border:8px solid #283957;
+    outline:5px solid #ffbb24;
+    outline-offset:-13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 25px #0008;
 }
 
-#nifty-page h1{
-  font-size:42px;
-  font-weight:900;
-  margin:12px 0;
-  line-height:1.3;
-  color:#101c38;
+.logo svg{
+    width:175px;
+    height:155px;
 }
 
-#nifty-page .tagline{
-  color:#0878ed;
-  font-size:23px;
-  font-weight:800;
-  margin-bottom:25px;
+h1{
+    font-size:48px;
+    margin-bottom:20px;
+    font-weight:800;
+    color:#f5f5ff;
 }
 
-#nifty-page .stars{
-  color:#ff9700;
-  font-size:43px;
-  letter-spacing:3px;
+.gold{
+    color:#ffb52b;
 }
 
-#nifty-page .rating{
-  color:#777;
-  font-size:19px;
-  font-weight:700;
-  margin:8px 0 30px;
+.subtitle{
+    font-size:25px;
+    line-height:1.6;
+    color:#a8badb;
+    margin-bottom:30px;
 }
 
-/* TELEGRAM BUTTON */
-#nifty-page .telegram-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  min-height:115px;
-  padding:22px 12px;
-  background:linear-gradient(110deg,#0878ff,#064bc9);
-  color:white!important;
-  text-decoration:none!important;
-  border-radius:22px;
-  font-size:27px;
-  font-weight:900;
-  box-shadow:0 10px 25px #0760ef45;
-  margin:0 0 30px;
+.tag{
+    display:inline-block;
+    background:#1b3156;
+    color:#ffbd42;
+    padding:13px 22px;
+    border-radius:35px;
+    font-size:21px;
+    margin-bottom:42px;
 }
 
-#nifty-page .stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  margin-bottom:35px;
+.telegram-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    width:100%;
+    min-height:105px;
+    background:linear-gradient(110deg,#08b9ed,#008bc9);
+    color:white;
+    text-decoration:none;
+    border-radius:25px;
+    font-size:32px;
+    font-weight:bold;
+    box-shadow:0 8px 28px #00a8e755;
+    transition:0.3s;
 }
 
-#nifty-page .stat{
-  background:white;
-  padding:25px 5px;
-  border-radius:22px;
-  box-shadow:0 5px 18px #0000000c;
+.telegram-btn:hover{
+    transform:scale(1.02);
 }
 
-#nifty-page .stat strong{
-  display:block;
-  font-size:34px;
-  color:#0878ed;
-  font-weight:900;
+.telegram-btn svg{
+    width:46px;
+    height:46px;
+    fill:white;
 }
 
-#nifty-page .stat span{
-  font-size:17px;
-  font-weight:800;
+.note{
+    font-size:22px;
+    color:#a9bad7;
+    margin:17px 0 20px;
+    line-height:1.5;
 }
 
-#nifty-page .main-heading{
-  font-size:32px;
-  line-height:1.5;
-  font-weight:900;
-  margin:30px 0 15px;
+.risk{
+    font-size:21px;
+    line-height:1.6;
+    color:#aabbd7;
+    margin-bottom:42px;
 }
 
-#nifty-page .blue{
-  color:#0878ed;
+.section{
+    text-align:left;
+    background:#0e1d38;
+    border:1px solid #263b60;
+    border-radius:25px;
+    padding:35px 32px;
+    margin-bottom:38px;
 }
 
-#nifty-page .subheading{
-  color:#777;
-  font-size:21px;
-  line-height:1.7;
-  font-weight:600;
-  margin:15px 0 30px;
+.section h2{
+    font-size:32px;
+    color:#ffb52c;
+    margin-bottom:30px;
 }
 
-#nifty-page .limited{
-  background:#fff0d9;
-  color:#e65c00;
-  border-radius:50px;
-  padding:22px 10px;
-  font-size:23px;
-  font-weight:900;
-  margin-bottom:30px;
+.feature{
+    display:flex;
+    align-items:flex-start;
+    gap:17px;
+    padding:20px 0;
+    border-bottom:1px solid #293a58;
+    font-size:25px;
+    line-height:1.6;
 }
 
-#nifty-page .feature{
-  background:white;
-  border-radius:22px;
-  padding:28px 20px;
-  margin-bottom:18px;
-  display:flex;
-  align-items:center;
-  gap:20px;
-  text-align:left;
-  font-size:22px;
-  font-weight:800;
-  box-shadow:0 5px 18px #0000000c;
+.feature:last-child{
+    border-bottom:none;
 }
 
-#nifty-page .feature-icon{
-  font-size:42px;
-  flex-shrink:0;
+.check{
+    min-width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#29364b;
+    color:#ffb62d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:bold;
 }
 
-#nifty-page .bottom-btn{
-  margin-top:35px;
+.about p{
+    font-size:25px;
+    line-height:1.6;
+    color:#e1e9f8;
 }
 
-#nifty-page .disclaimer{
-  color:#999;
-  font-size:16px;
-  line-height:1.8;
-  margin:30px 0 40px;
+.footer{
+    text-align:left;
+    color:#a7b6d1;
+    font-size:21px;
+    line-height:1.8;
+    padding-top:10px;
 }
 
-#nifty-page .footer{
-  border-top:2px solid #e5e5e9;
-  padding-top:25px;
-  color:#888;
-  font-size:20px;
-  font-weight:800;
+.footer p{
+    margin-bottom:25px;
 }
 
-#nifty-page .footer span{
-  color:#0878ed;
+.footer strong{
+    color:#aebbd2;
+}
+
+.footer a{
+    color:#ffc044;
+    text-decoration:underline;
+}
+
+.line{
+    border:none;
+    border-top:1px solid #283754;
+    margin:35px 0;
+}
+
+.agency{
+    text-align:center;
+    background:#0e1e3b;
+    border:1px solid #263d60;
+    border-radius:22px;
+    padding:27px 15px;
+    font-size:22px;
+    color:#aabbd8;
+    margin-top:35px;
+}
+
+.agency span{
+    color:#ffb52c;
+    font-weight:bold;
 }
 
 @media(max-width:480px){
-  #nifty-page{
-    padding:25px 13px 35px;
-  }
+    .main{
+        padding:35px 20px 50px;
+    }
 
-  #nifty-page .profile{
-    width:165px;
-    height:165px;
-  }
+    .logo{
+        width:190px;
+        height:190px;
+    }
 
-  #nifty-page h1{
-    font-size:32px;
-  }
+    h1{
+        font-size:36px;
+    }
 
-  #nifty-page .tagline{
-    font-size:18px;
-  }
+    .subtitle{
+        font-size:20px;
+    }
 
-  #nifty-page .telegram-btn{
-    min-height:95px;
-    font-size:21px;
-  }
+    .tag{
+        font-size:17px;
+    }
 
-  #nifty-page .stat strong{
-    font-size:25px;
-  }
+    .telegram-btn{
+        min-height:85px;
+        font-size:24px;
+        border-radius:20px;
+    }
 
-  #nifty-page .stat span{
-    font-size:13px;
-  }
+    .telegram-btn svg{
+        width:38px;
+        height:38px;
+    }
 
-  #nifty-page .main-heading{
-    font-size:25px;
-  }
+    .note{
+        font-size:18px;
+    }
 
-  #nifty-page .subheading{
-    font-size:17px;
-  }
+    .risk{
+        font-size:17px;
+    }
 
-  #nifty-page .feature{
-    font-size:17px;
-    padding:23px 14px;
-  }
+    .section{
+        padding:27px 22px;
+    }
 
-  #nifty-page .feature-icon{
-    font-size:34px;
-  }
+    .section h2{
+        font-size:27px;
+    }
 
-  #nifty-page .limited{
-    font-size:18px;
-  }
+    .feature{
+        font-size:20px;
+    }
+
+    .about p{
+        font-size:20px;
+    }
+
+    .footer{
+        font-size:17px;
+    }
+
+    .agency{
+        font-size:18px;
+    }
 }
 </style>
+</head>
 
-<!-- PROFILE IMAGE -->
-<div class="profile">
-  <img src="https://i.ibb.co/20QG0yWn/ZEO-TO-HERO-DP.jpg" alt="King Of Nifty">
+<body>
+
+<div class="main">
+
+<!-- TRADING LOGO -->
+<div class="logo">
+<svg viewBox="0 0 180 155">
+<g stroke-width="5">
+<path d="M32 25V120" stroke="#00df31"/>
+<rect x="22" y="48" width="20" height="65" fill="#ed1010"/>
+<path d="M62 35V130" stroke="#00df31"/>
+<rect x="52" y="55" width="20" height="55" fill="#10d42b"/>
+<path d="M92 18V120" stroke="#00df31"/>
+<rect x="82" y="45" width="20" height="70" fill="#e81313"/>
+<path d="M122 12V112" stroke="#00df31"/>
+<rect x="112" y="35" width="20" height="65" fill="#0ddd31"/>
+<path d="M150 28V122" stroke="#00df31"/>
+<rect x="140" y="60" width="20" height="50" fill="#e81313"/>
+</g>
+<polyline points="22,65 62,95 112,55 150,80"
+fill="none" stroke="white" stroke-width="4"/>
+<g fill="white">
+<circle cx="22" cy="65" r="5"/>
+<circle cx="62" cy="95" r="5"/>
+<circle cx="112" cy="55" r="5"/>
+<circle cx="150" cy="80" r="5"/>
+</g>
+<text x="90" y="142" text-anchor="middle"
+font-size="16" font-weight="bold" fill="#ff2020">
+Zero to Hero Trade
+</text>
+</svg>
 </div>
 
-<h1>HERO TO ZERO TRADING</h1>
+<!-- TITLE -->
+<h1>
+Zero <span class="gold">Hero Trade</span>
+</h1>
 
-<p class="tagline">🏆 India's No.1 Stock Market Channel</p>
-
-<div class="stars">★★★★★</div>
-<div class="rating">4.9/5 (2340 Reviews)</div>
-
-<a class="telegram-btn"
-href="https://t.me/+VFfIihOkNCozYzhl"
-target="_blank" rel="noopener">
-🚀 JOIN FREE TELEGRAM CHANNEL →
-</a>
-
-<div class="stats">
-  <div class="stat">
-    <strong>50K+</strong>
-    <span>Members</span>
-  </div>
-
-  <div class="stat">
-    <strong>5+</strong>
-    <span>Years</span>
-  </div>
-
-  <div class="stat">
-    <strong>95%</strong>
-    <span>Accuracy</span>
-  </div>
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2520427441820179');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2520427441820179&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-</div>
-
-<div class="main-heading">
-  Get <span class="blue">FREE Daily Calls</span><br>
-  for NIFTY, BANKNIFTY &amp; SENSEX
-</div>
-
-<p class="subheading">
-Join thousands of traders getting daily market analysis.
+<p class="subtitle">
+Learn and understand the stock market – free on Telegram
 </p>
 
-<div class="limited">
-🔥 Limited FREE Access Available
+<div class="tag">
+📊 Market Education Channel
 </div>
 
-<div class="feature">
-  <span class="feature-icon">📊</span>
-  <span>Daily Nifty &amp; BankNifty Levels</span>
-</div>
+<!-- TELEGRAM BUTTON -->
+<a class="telegram-btn"
+href="https://t.me/YOUR_TELEGRAM_USERNAME"
+target="_blank">
 
-<div class="feature">
-  <span class="feature-icon">🎓</span>
-  <span>Educational Market Analysis</span>
-</div>
+<svg viewBox="0 0 24 24">
+<path d="M21.8 3.1 18.7 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.5l-5-1.6c-1.1-.3-1.1-1 .2-1.5L20.7 2c.9-.3 1.6.2 1.1 1.1z"/>
+</svg>
 
-<div class="feature">
-  <span class="feature-icon">👥</span>
-  <span>50,000+ Subscribers Community</span>
-</div>
-
-<a class="telegram-btn bottom-btn"
-href="https://t.me/+VFfIihOkNCozYzhl"
-target="_blank" rel="noopener">
-🚀 JOIN FREE TELEGRAM CHANNEL →
+JOIN FREE TELEGRAM
 </a>
 
-<div class="disclaimer">
-<strong>Disclaimer:</strong><br>
-This channel is for educational purposes only.
-Trading involves market risk. Please consult your
-financial advisor before making investment decisions.
+<p class="note">
+Just 1 tap – the channel opens directly
+</p>
+
+<p class="risk">
+Educational content only. Trading and investing involve risk of loss.
+</p>
+
+<!-- WHAT YOU GET -->
+<div class="section">
+
+<h2>What you get in the channel</h2>
+
+<div class="feature">
+<span class="check">✓</span>
+<span>Stock market basics and concepts in simple language</span>
 </div>
 
+<div class="feature">
+<span class="check">✓</span>
+<span>Daily market updates and analysis</span>
+</div>
+
+<div class="feature">
+<span class="check">✓</span>
+<span>Chart reading and technical analysis knowledge</span>
+</div>
+
+<div class="feature">
+<span class="check">✓</span>
+<span>Tips on risk management and trading discipline</span>
+</div>
+
+<div class="feature">
+<span class="check">✓</span>
+<span>A learning-focused community</span>
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<div class="section about">
+
+<h2>About this channel</h2>
+
+<p>
+Zero Hero Trade is a stock market education channel on Telegram.
+It shares general learning material about how the market works,
+so that members can build their own understanding.
+Content is general in nature and is not personalised advice.
+</p>
+
+</div>
+
+<!-- DISCLAIMER -->
 <div class="footer">
-🔥 Powered by <span>Ankul Ad Agency</span>
+
+<hr class="line">
+
+<p>
+<strong>Disclaimer:</strong>
+All information shared on this channel is for educational purposes only.
+It is not SEBI-registered investment advice.
+Investing and trading in the stock market are subject to market risks
+and may result in losses. No profit is guaranteed, and past performance
+does not indicate future results. We do not offer personalised investment
+advice or manage anyone's money. Please consult your financial advisor
+before investing. This page is not affiliated with Telegram or Meta.
+</p>
+
+<hr class="line">
+
+<!-- PRIVACY POLICY -->
+<p>
+<strong>Privacy Policy:</strong>
+We do not collect any personal information (name, phone number or email)
+on this page. When you tap the button you are taken to Telegram,
+where Telegram's own privacy policy applies.
+</p>
+
+<!-- TERMS -->
+<p>
+<strong>Terms:</strong>
+The channel content is for education and information only.
+You are fully responsible for any investment or trading decision
+you make based on it. We do not promise any returns or profits.
+</p>
+
+<!-- CONTACT -->
+<p>
+<strong>Contact:</strong>
+For any question, message the admin through the
+<a href="https://t.me/+VFfIihOkNCozYzhl" target="_blank">
+Telegram channel
+</a>.
+</p>
+
+<p>
+© Zero Hero Trade. All rights reserved.
+</p>
+
+</div>
+
+<!-- AGENCY -->
+<div class="agency">
+Promoted By <span>ANKUL AD AGENCY</span>
 </div>
 
 </div>
+
+</body>
+</html>
